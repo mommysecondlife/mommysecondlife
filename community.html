@@ -87,6 +87,8 @@
   .sec .sub{color:var(--mut);font-size:16px;margin:0 0 22px;max-width:620px;line-height:1.65}
   .btn-live{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;font-weight:800;font-size:15px;padding:13px 20px;border-radius:14px;box-shadow:var(--shadow)}
   .btn-live:hover{background:var(--pink-d)}
+  .ch-card{display:flex;border:2px solid #2B4BCF!important;background:linear-gradient(135deg,#fff,#EEF2FF)!important}
+  .ch-card .btn-live{background:#2B4BCF}
 
   /* live notice */
   .live-card{margin:16px 0;background:linear-gradient(135deg,#fff,#FFF7FA);border:1px solid var(--line);
@@ -220,6 +222,7 @@
       <span class="eyebrow">다음 모임</span>
       <h2>다음 해봤수다 모임 <span style="color:var(--mut);font-weight:700;font-size:.6em">(온라인 줌)</span></h2>
       <p class="sub">먼저 해본 엄마가 줌으로 풀어놓는 시간. 얼굴 공개 없이 편하게 듣고, 궁금한 건 바로 물어봐요.</p>
+      <div id="challengeSlot"></div>
       <div id="liveSlot"></div>
     </div>
   </section>
@@ -283,7 +286,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="sudda.js?v=4"></script>
+<script src="sudda.js?v=5"></script>
 <script>
 let ME=null, MYPROFILE=null, IS_ADMIN=false, IS_SENIOR=false;
 let CUR_CAT='전체', CUR_SORT='new';
@@ -345,8 +348,16 @@ function renderWriteCats(){
 }
 
 async function renderLive(){
-  const { data } = await sb.from('hbsd_lives_public').select('*').order('live_at',{ascending:true}).limit(1);
-  const live=(data||[])[0];
+  const [{ data }, CH] = await Promise.all([
+    sb.from('hbsd_lives_public').select('*').order('live_at',{ascending:true}).limit(20),
+    hbsdChallengeCohorts()]);
+  const chIds=new Set(CH.map(c=>c.live_id));
+  const live=(data||[]).filter(l=>!chIds.has(l.id))[0];
+  const co=CH[0];
+  if(co){ const d=new Date(co.starts_on+'T00:00:00'),dy=['일','월','화','수','목','금','토'];
+    $('#challengeSlot').innerHTML=`<a class="live-card ch-card" href="challenge.html"><div class="ic">🥚</div>
+      <div class="txt"><b>AI 도장깨기 ${hbsdEsc(co.name)}</b><span>${d.getMonth()+1}/${d.getDate()}(${dy[d.getDay()]}) 시작 · 하루 15분, 4주${co.reward?' · '+hbsdEsc(co.reward):''}</span></div>
+      <span class="btn-live go">도장판 보기 →</span></a>`; }
   if(live){
     const meta=[hbsdWhen(live.live_at), live.duration_min?`${live.duration_min}분`:'', live.price!=null?`${Number(live.price).toLocaleString('ko-KR')}원`:''].filter(Boolean).join(' · ');
     $('#liveSlot').innerHTML=`<div class="live-card"><div class="ic">💻</div>

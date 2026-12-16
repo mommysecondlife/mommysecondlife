@@ -222,7 +222,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="sudda.js?v=4"></script>
+<script src="sudda.js?v=5"></script>
 <script src="umsera-auth.js?v=1"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -235,7 +235,8 @@ function whenK(s){if(!s)return'미정';const d=new Date(s),p=n=>String(n).padSta
 async function run(){
   await UAUTH.ready; ME=UAUTH.user;
   const { data:lives } = await sb.from('hbsd_lives_public').select('*').order('live_at',{ascending:true});
-  LIVE=(lives||[]).find(l=>!l.live_at || new Date(l.live_at)>=new Date(Date.now()-864e5)) || (lives||[])[0];
+  const chIds=new Set((await hbsdChallengeCohorts()).map(c=>c.live_id)); const ls=(lives||[]).filter(l=>!chIds.has(l.id));
+  LIVE=ls.find(l=>!l.live_at || new Date(l.live_at)>=new Date(Date.now()-864e5)) || ls[0];
   if(!LIVE){ $('#content').innerHTML='<div class="empty">🎤 라이브를 준비하고 있어요.<br>열리면 여기서 가장 먼저 알려드릴게요!</div>'; return; }
   if(ME){ const { data:reg } = await sb.from('hbsd_registrations').select('*').eq('live_id',LIVE.id).maybeSingle(); MYREG=reg||null;
     if(MYREG){ try{ const { data:bk }=await sb.rpc('hbsd_bank_for',{p_live_id:LIVE.id}); MYBANK=bk||null; }catch(e){} } }

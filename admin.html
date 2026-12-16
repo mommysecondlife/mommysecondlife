@@ -66,7 +66,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="sudda.js?v=4"></script>
+<script src="sudda.js?v=5"></script>
 <script src="umsera-auth.js?v=1"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -88,18 +88,98 @@ async function boot(){
       <button class="tab" data-t="regs">📋 신청자</button>
       <button class="tab" data-t="q">✅ 질문</button>
       <button class="tab" data-t="badge">👑 배지</button>
+      <button class="tab" data-t="dj">🥚 도장깨기</button>
     </div>
     <div class="panel on" id="p-live"></div>
     <div class="panel" id="p-regs"></div>
     <div class="panel" id="p-q"></div>
-    <div class="panel" id="p-badge"></div>`;
+    <div class="panel" id="p-badge"></div>
+    <div class="panel" id="p-dj"></div>`;
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
     document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
     $('#p-'+b.dataset.t).classList.add('on');
-    if(b.dataset.t==='regs')loadRegs(); if(b.dataset.t==='q')loadQ(); if(b.dataset.t==='badge')loadBadge();
+    if(b.dataset.t==='regs')loadRegs(); if(b.dataset.t==='q')loadQ(); if(b.dataset.t==='badge')loadBadge(); if(b.dataset.t==='dj')loadDJ();
   });
   loadLives();
+}
+
+/* ===== 도장깨기 챌린지 ===== */
+let DJ={cohorts:[],cur:null,filter:'pending',lives:[]};
+const DJ_ST={pending:'확인 대기',needs_fix:'보완 요청',approved:'승인'};
+async function loadDJ(){
+  const [{data:cs},{data:lv}]=await Promise.all([
+    sb.from('hbsd_dojang_cohorts').select('*').order('starts_on',{ascending:false}),
+    sb.from('hbsd_lives').select('id,title,live_at,price').order('live_at',{ascending:false})]);
+  DJ.cohorts=cs||[]; DJ.lives=lv||[];
+  if(!DJ.cur||!DJ.cohorts.find(c=>c.id===DJ.cur)) DJ.cur=DJ.cohorts[0]?.id||null;
+  const c=DJ.cohorts.find(x=>x.id===DJ.cur);
+  $('#p-dj').innerHTML=`
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select class="inp" id="djSel" style="flex:1;min-width:160px">${DJ.cohorts.map(x=>`<option value="${x.id}" ${x.id===DJ.cur?'selected':''}>${hbsdEsc(x.name)} · ${x.starts_on}${x.is_published?'':' (비공개)'}</option>`).join('')||'<option value="">기수 없음</option>'}</select>
+        <button class="btn btn-ghost" id="djNew">+ 새 기수</button>
+        ${c?`<button class="btn btn-ghost" id="djEdit">기수 설정</button><a class="btn btn-ghost" href="challenge.html" target="_blank">페이지 보기</a>`:''}
+      </div>
+      <div id="djForm"></div>
+    </div>
+    ${c?`<div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${['pending','needs_fix','approved'].map(k=>`<button class="btn ${DJ.filter===k?'btn-pink':'btn-ghost'} djf" data-f="${k}">${DJ_ST[k]}</button>`).join('')}</div><div id="djList"><div class="empty">불러오는 중…</div></div></div>
+    <div class="card"><h3 style="margin:0 0 8px">달성률 순위</h3><div class="muted" style="margin-bottom:8px">승인한 도장만 세요. 보상(스타벅스 쿠폰 등)은 여기 순위로 정해요.</div><div id="djBoard"><div class="empty">불러오는 중…</div></div></div>`
+    :`<div class="empty">아직 기수가 없어요. '+ 새 기수'로 만들어 주세요.<br><span class="muted">먼저 📅 모임 탭에서 '도장깨기 1기' 모임(참가비 10,000원, 입금 계좌)을 만들어 두면, 신청·입금 확정은 그 모임으로 돼요.</span></div>`}`;
+  $('#djSel').onchange=e=>{DJ.cur=e.target.value;loadDJ();};
+  $('#djNew').onclick=()=>djForm(null);
+  if(c){ $('#djEdit').onclick=()=>djForm(c);
+    document.querySelectorAll('.djf').forEach(b=>b.onclick=()=>{DJ.filter=b.dataset.f;loadDJ();});
+    djProofs(c); djBoard(c); }
+}
+function djForm(c){
+  c=c||{name:`${DJ.cohorts.length+1}기`,days:28,weekly_min:5,reward:'달성률 1~3위 스타벅스 쿠폰',is_published:false};
+  $('#djForm').innerHTML=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+    <label class="fld">기수 이름</label><input class="inp" id="dj_name" value="${hbsdEsc(c.name||'')}">
+    <label class="fld">신청·입금받을 모임</label><select class="inp" id="dj_live"><option value="">선택…</option>${DJ.lives.map(l=>`<option value="${l.id}" ${l.id===c.live_id?'selected':''}>${hbsdEsc(l.title)} · ${won(l.price)}</option>`).join('')}</select>
+    <label class="fld">1일차 날짜</label><input class="inp" type="date" id="dj_start" value="${c.starts_on||''}">
+    <div style="display:flex;gap:10px"><div style="flex:1"><label class="fld">일수</label><input class="inp" type="number" id="dj_days" value="${c.days}"></div>
+    <div style="flex:1"><label class="fld">주마다 최소 도장</label><input class="inp" type="number" id="dj_wmin" value="${c.weekly_min}"></div></div>
+    <label class="fld">보상 문구</label><input class="inp" id="dj_reward" value="${hbsdEsc(c.reward||'')}">
+    <label class="chk"><input type="checkbox" id="dj_pub" ${c.is_published?'checked':''}> 페이지에 공개</label>
+    <button class="btn btn-pink" id="dj_save" style="margin-top:12px">저장</button></div>`;
+  $('#dj_save').onclick=async()=>{
+    const rec={name:$('#dj_name').value.trim(),live_id:$('#dj_live').value||null,starts_on:$('#dj_start').value,days:+$('#dj_days').value||28,
+      weekly_min:+$('#dj_wmin').value||5,reward:$('#dj_reward').value.trim()||null,is_published:$('#dj_pub').checked};
+    if(!rec.name||!rec.starts_on){toast('이름과 1일차 날짜를 적어 주세요');return;}
+    if(!rec.live_id){toast('신청받을 모임을 골라 주세요');return;}
+    const {data,error}=c.id?await sb.from('hbsd_dojang_cohorts').update(rec).eq('id',c.id).select().single():await sb.from('hbsd_dojang_cohorts').insert(rec).select().single();
+    if(error){toast('저장 못 함: '+error.message);return;}
+    DJ.cur=data.id; toast('저장했어요'); loadDJ();
+  };
+}
+async function djProofs(c){
+  const {data:ps}=await sb.from('hbsd_dojang_proofs').select('*').eq('cohort_id',c.id).eq('status',DJ.filter).order('created_at',{ascending:true}).limit(200);
+  const L=ps||[]; if(!L.length){$('#djList').innerHTML=`<div class="empty">${DJ_ST[DJ.filter]} 인증이 없어요.</div>`;return;}
+  const prof=await hbsdProfilesByIds(L.map(p=>p.user_id));
+  const urls={}; await Promise.all(L.filter(p=>p.image_path).map(async p=>{const {data}=await sb.storage.from('dojang-proofs').createSignedUrl(p.image_path,3600);urls[p.id]=data&&data.signedUrl;}));
+  $('#djList').innerHTML=L.map(p=>`<div class="reg" data-pid="${p.id}">
+    <div style="display:flex;justify-content:space-between;gap:8px"><span class="nm">${hbsdEsc(prof[p.user_id]?.nickname||'회원')} · ${p.day}일차</span><span class="muted">${whenK(p.updated_at||p.created_at)}</span></div>
+    ${urls[p.id]?`<a href="${urls[p.id]}" target="_blank" rel="noopener"><img src="${urls[p.id]}" alt="${p.day}일차 인증 사진" style="width:100%;max-height:320px;object-fit:contain;border-radius:10px;background:#f6f0f2;margin:8px 0"></a>`:'<div class="muted">사진 없음</div>'}
+    ${p.note?`<div class="q-body">${hbsdEsc(p.note)}</div>`:''}
+    ${p.admin_note?`<div class="muted">보완 요청: ${hbsdEsc(p.admin_note)}</div>`:''}
+    <div style="display:flex;gap:6px;margin-top:8px">
+      ${p.status!=='approved'?`<button class="btn btn-pink djok" data-id="${p.id}">✅ 승인 (도장)</button>`:''}
+      ${p.status!=='needs_fix'?`<button class="btn btn-ghost djfix" data-id="${p.id}">✏️ 보완 요청</button>`:''}
+    </div></div>`).join('');
+  document.querySelectorAll('.djok').forEach(b=>b.onclick=async()=>{b.disabled=true;
+    const {error}=await sb.from('hbsd_dojang_proofs').update({status:'approved',admin_note:null}).eq('id',b.dataset.id);
+    if(error){toast('오류: '+error.message);b.disabled=false;return;} toast('도장 쾅! 🥚'); b.closest('.reg').remove(); djBoard(c);});
+  document.querySelectorAll('.djfix').forEach(b=>b.onclick=async()=>{
+    const why=prompt('무엇을 보완하면 될까요? (회원에게 그대로 보여요)\n예: 결과 화면이 아니라 프롬프트만 찍혔어요. 결과가 보이게 다시 올려 주세요.');
+    if(!why||!why.trim())return; b.disabled=true;
+    const {error}=await sb.from('hbsd_dojang_proofs').update({status:'needs_fix',admin_note:why.trim()}).eq('id',b.dataset.id);
+    if(error){toast('오류: '+error.message);b.disabled=false;return;} toast('보완 요청을 보냈어요'); b.closest('.reg').remove();});
+}
+async function djBoard(c){
+  const {data}=await sb.rpc('hbsd_dojang_board',{p_cohort:c.id}); const L=data||[];
+  if(!L.length){$('#djBoard').innerHTML='<div class="empty">아직 참여 확정자가 없어요. 📋 신청자 탭에서 입금 확인을 눌러 주세요.</div>';return;}
+  $('#djBoard').innerHTML=L.map((r,i)=>`<div class="list-row"><b style="width:26px">${i+1}</b><span style="flex:1">${hbsdEsc(r.nickname||'회원')}</span><span class="muted">도장 ${r.approved}/${c.days}</span><b style="width:52px;text-align:right">${Math.round(r.approved/c.days*100)}%</b></div>`).join('');
 }
 
 /* ===== 라이브 ===== */

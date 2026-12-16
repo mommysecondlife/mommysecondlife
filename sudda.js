@@ -34,3 +34,9 @@ function hbsdDate(s){ if(!s) return ''; const d=new Date(s); const p=n=>String(n
 function hbsdWhen(s){ if(!s) return ''; const d=new Date(s); const p=n=>String(n).padStart(2,'0');
   const days=['일','월','화','수','목','금','토'];
   return `${d.getMonth()+1}월 ${d.getDate()}일(${days[d.getDay()]}) ${p(d.getHours())}:${p(d.getMinutes())}`; }
+
+/* 공개된 도장깨기 기수 (신청용 모임은 일반 모임 목록에서 빼요) */
+async function hbsdChallengeCohorts(){
+  try{ const { data } = await sb.from('hbsd_dojang_cohorts').select('id,name,live_id,starts_on,days,reward').eq('is_published',true).order('starts_on',{ascending:false});
+    return data||[]; }catch(e){ return []; }
+}
