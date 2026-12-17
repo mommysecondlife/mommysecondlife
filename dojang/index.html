@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/dojang/">
-<title>AI 도장깨기 4주 · 무료 체험</title>
+<title>인스타툰 도장깨기 2주 · 무료 체험</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/eomsera_logo_round.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <style>
 /* VOICE: 친구가 옆에서 "오늘 한 알만 깨자" 하고 응원하는 말투
    IDEA: 냉장고에 붙여두고 하나씩 칠하던 피아노 사과판 → 알판
-   PICTURE: 7일 × 4주 알 28개, 깨면 해찌가 고개를 내밂
+   PICTURE: 평일 5일 × 2주 알 10개, 깨면 해찌가 고개를 내밂
    COLOUR and TYPE: 핫핑크 + 해찌 노랑 + 흰 알, Jua 제목 / Gowun Dodum 본문
    LAYOUT: 위 짧은 제목과 진행 막대, 바로 아래 알판, 클릭하면 미션 카드 */
 :root{color-scheme:light dark;
@@ -39,7 +39,7 @@ header p{margin:6px 0 0;color:var(--soft);font-size:17px}
 .wk p{margin:2px 0 0;font-size:15px;color:var(--soft);line-height:1.35}
 .wk .badge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--yellow);color:#2B1A1F;font-family:'Jua';font-size:14px;visibility:hidden}
 .week.done .badge{visibility:visible}
-.eggs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
+.eggs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
 .egg{position:relative;appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font:inherit;min-height:44px}
 .shell{position:relative;width:100%;max-width:76px;aspect-ratio:66/82;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--shell);border:3px solid var(--pink);display:flex;align-items:center;justify-content:center;padding-top:14%;font-family:'Jua';font-size:clamp(18px,2.6vw,28px);color:#C2255C;box-shadow:0 5px 0 var(--line);transition:transform .2s;overflow:visible}
 .shell svg.crack{position:absolute;left:6%;top:30%;width:88%;height:22%;opacity:0;transition:opacity .2s}
@@ -96,17 +96,17 @@ pre{white-space:pre-wrap;background:var(--bg);border-radius:16px;padding:14px 16
 <div class="wrap">
 <header>
 <div>
-<h1>AI 도장깨기 4주</h1>
-<p>하루 한 알, 28일이면 해찌가 스위치를 켜요. 1~3일차는 무료로 바로 깨볼 수 있어요.</p>
-<div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 28</span></div>
+<h1>인스타툰 도장깨기 2주</h1>
+<p>그림 못 그려도, 내 이야기로 인스타툰 한 편. 평일 하루 한 알, 도장 1~3은 무료로 바로 깨볼 수 있어요.</p>
+<div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 10</span></div>
 </div>
 <img class="hero-chick" src="haechi_fight.png" alt="주먹 쥐고 응원하는 해찌">
 </header>
-<main class="board" id="board" aria-label="4주 알판"></main>
-<div class="bonus"><b>졸업 보너스</b><span>동네 정보 검색 사이트</span><span>일정 정리 생활 서비스</span><span>안드로이드 앱 출시</span><span>iOS 앱 출시</span></div>
+<main class="board" id="board" aria-label="2주 알판"></main>
+<div class="bonus"><b>10알 깨면 남는 것</b><span>내 이야기 창고</span><span>10컷 설계표</span><span>내 캐릭터</span><span>완성한 인스타툰 한 편</span><span>나만의 GPT</span></div>
 <section class="finish" id="finish" aria-live="polite">
 <img src="haechi_jump.png" alt="신나게 뛰는 해찌">
-<div><h3>28알 완주! 해찌가 스위치를 켰어요</h3><p>엄마의 세컨드 라이프 ON</p><span class="switch" aria-hidden="true"><i></i></span></div>
+<div><h3>10알 완주! 내 인스타툰 첫 편이 나왔어요</h3><p>엄마의 세컨드 라이프 ON</p><span class="switch" aria-hidden="true"><i></i></span></div>
 </section>
 <p class="note">진행 상황은 이 브라우저에만 저장돼요. 엄세라 · @mommysecondlife</p>
 </div>
@@ -120,67 +120,47 @@ pre{white-space:pre-wrap;background:var(--bg);border-radius:16px;padding:14px 16
 <h4>복붙 프롬프트</h4><pre id="pPrompt"></pre>
 <div class="row"><button class="btn sec" id="copyBtn">프롬프트 복사</button><button class="btn pri" id="doneBtn">깼어요!</button></div>
 <div class="stamp" id="pStamp"></div></div>
-<div class="lockbox" id="lockBox" hidden><p><b>4일차부터는 곧 열려요.</b></p><p>열리면 가장 먼저 알려드릴게요.</p><a class="btn pay" id="payBtn" href="#" target="_blank" rel="noopener">오픈 알림 받기</a></div>
+<div class="lockbox" id="lockBox" hidden><p><b>도장 4부터는 인스타툰 도장깨기 챌린지에서 열려요.</b></p><p>10컷 설계표, 캐릭터, 콘티, 그림까지 워크북 PDF와 함께 2주 동안 같이 깨요.</p><a class="btn pay" id="payBtn" href="/challenge.html">챌린지 보러 가기</a></div>
 </aside>
 <script>
 {
 const WEEKS=[
- ['1주차','AI랑 친해지기','끝나면 → 내 말투 비서와 첫 카드뉴스'],
- ['2주차','꾸준히, 그리고 캐릭터','끝나면 → 예약 발행과 첫 인스타툰'],
- ['3주차','내 간판, 내 사람','끝나면 → 홈페이지와 나를 기다리는 사람들'],
- ['4주차','첫 상품과 자동화','끝나면 → 내 전자책과 내 웹사이트']];
+ ['1주차','내 이야기 + 기획','끝나면 → 제목, 10컷 설계표, 내 캐릭터'],
+ ['2주차','콘티 + 그림','끝나면 → 인스타툰 첫 편과 나만의 GPT']];
 const D=[
-['매일 AI 브리핑','30분','Claude Pro, 카카오톡 연결','매일 아침 AI 공부용 유튜브 영상 3개가 카톡으로 오게 세팅해요.','매일 아침 AI 공부용 유튜브 영상 3개를 골라서 카카오톡 ‘나와의 채팅’으로 보내줘.\n채널: [내가 볼 채널 이름들]\n기준: 내 수준 [처음/조금 써봄], 최근 7일 영상, 이미 보낸 영상은 빼기\n형식: 제목 / 링크 / 이걸 보면 할 수 있게 되는 것 한 줄 / 오늘 따라 해볼 것 1개','다음 날 아침 카톡으로 영상 3개가 왔다'],
-['내 말투 설명서','30분','내가 쓴 글 3개','내가 쓴 글 3개로 AI가 내 말투를 배우게 해요.','너는 내 ‘말투 설명서’를 만드는 편집자야.\n나는 [예: 애 둘 워킹맘], 글 쓰는 곳은 [스레드/인스타/블로그].\n내가 쓴 글: [글 1] [글 2] [글 3]\n1. 내 말투 특징 5개 + 절대 안 쓰는 표현 5개\n2. 판단 기준: 다 읽은 사람이 손에 무언가 들고 떠나는가\n3. 주제를 주면 서로 다른 각도의 후보 3개를 쓰는 규칙\n내 글에 있는 특징만 뽑고 지어내지 마.','말투 설명서를 메모장에 저장했다'],
-['비서 저장 + 첫 글','20분','Claude 프로젝트 (Pro)','설명서를 프로젝트에 넣어두고, 주제 한 줄로 첫 글을 받아요.','[말투 설명서 붙여넣기]\n이걸 프로젝트 지침에 넣을 수 있게 정리하고, 비서 이름 3개와 시작 문구 3개를 추천해줘.\n그다음 첫 주제: [예: 복직 첫 주에 깨달은 것]','비서를 열어 주제 하나로 후보 글 3개를 받았다'],
-['핀터레스트 레퍼런스','30분','핀터레스트','','',''],
-['카드뉴스 글 받기','30분','Claude 또는 ChatGPT','','',''],
-['검사받고 디자인','40분','Claude 디자인 또는 미리캔버스','','',''],
-['첫 카드뉴스 올리기','20분','인스타그램','','',''],
-['계정 구조 빌리기','30분','참고 계정 게시물 3개','','',''],
-['블로그 키워드','30분','네이버 크리에이터 어드바이저','','',''],
-['블로그 글 발행','1시간','검색되는 AI(퍼플렉시티 등)','','',''],
-['몰아 쓰고 예약','1시간','SNS 예약 기능','','',''],
-['대표 캐릭터 시트','40분','ChatGPT 이미지','','',''],
-['인스타툰 10컷 설계','40분','ChatGPT','','',''],
-['인스타툰 올리기','1~2시간','ChatGPT 이미지, 미리캔버스','','',''],
-['인스타툰 → AI 영상','40분','영상 생성 도구','','',''],
-['내 목소리 릴스','40분','녹음, 편집 앱','','',''],
-['로고와 브랜드 색','40분','핀터레스트, ChatGPT','','',''],
-['한 장 홈페이지','1시간','Claude','','',''],
-['오픈채팅·뉴스레터','30분','카카오 오픈채팅 또는 뉴스레터 도구','','',''],
-['첫 모임 모집글','40분','모임 정보','','',''],
-['1시간 특강 원고','1시간','줌','','',''],
-['사줄 사람 그려보기','40분','내 채널 반응, 자주 받는 질문','','',''],
-['전자책 목차 + 1장','1시간','Claude','','',''],
-['전자책 PDF','40분','Claude 또는 미리캔버스','','',''],
-['후기로 다음 바꾸기','30분','설문 응답이나 후기','','',''],
-['관심 뉴스 자동 정리','30분','Claude Pro 예약 작업','','',''],
-['자동 발행 연결','1시간','예약 발행 도구','','',''],
-['웹사이트 + 도메인','1~2시간','Claude, 도메인 구매','','','']
+['내 이야기 창고','40분','ChatGPT, 메모 앱','GPT에게 인터뷰를 받아서, 머릿속에만 있던 내 장면을 다섯 개 이상 꺼내요. “~할 줄 알았는데 아니더라” 싶은 일이 소재로 제일 좋아요.','너는 내 인스타툰 소재를 찾아 주는 인터뷰어야. 나는 [직업이나 상황 — 예: 아이 둘을 키우는 직장인]이야.\n1. 나한테 질문을 한 번에 하나씩만 해 줘. 내가 답하면 그 답을 파고드는 질문을 이어서 해 줘.\n2. “~할 줄 알았는데 아니었던 일”, “예전의 나와 지금의 나”, “최근에 내린 결정”부터 물어봐 줘.\n3. 질문은 10개까지만. 끝나면 내 답에서 인스타툰이 될 만한 장면을 5~7개 뽑아 번호를 붙여 정리해 줘.\n4. 내가 말하지 않은 내용은 절대 덧붙이지 마. 빈 곳은 네가 채우지 말고 나에게 다시 물어봐.','내 경험에서 꺼낸 장면을 다섯 개 이상 적었다.'],
+['소재 + 메시지 한 문장','30분','도장 1의 이야기 창고','장면 중 하나만 골라요. 한 편에서는 하나만 말해요. 그리고 “나는 [어떤 사람]에게, 내 [어떤 경험]을 통해, [하나의 메시지]를 말한다” 한 문장을 써요.','아래는 내가 겪은 일이야. 아직 인스타툰이나 10컷으로 만들지 말고 내용만 정리해 줘.\n\n[도장 1에서 꺼낸 이야기를 통째로 붙여 넣기]\n\n1. 내가 한 말 안에서만 정리하고, 내가 말하지 않은 내용은 덧붙이지 마.\n2. 궁금하거나 빠진 게 있으면 네가 채우지 말고 나에게 질문해 줘.\n3. 정리한 내용을 내가 확인할 수 있게 짧게 요약해 줘.\n4. 이 경험으로 만들 수 있는 인스타툰 소재 후보를 5개 뽑아 줘. 소재마다 “궁금해할 사람”과 “보는 사람이 가져갈 것(공감/정보/방법)”을 같이 적어 줘.','소재 하나를 고르고, “그리고” 없는 핵심 메시지 한 문장을 썼다.'],
+['제목과 1컷 표지','30분','도장 2의 한 문장','피드에서 멈춰 세우는 건 1컷이에요. 결과를 다 말하지 말고, 내 상태나 착각을 앞에 둬서 궁금하게 만들어요.','내 핵심 메시지는 “[도장 2에서 쓴 한 문장]”이야.\n1. 이 내용으로 인스타툰 1컷 표지에 쓸 제목 후보를 10개 만들어 줘.\n2. 조건: 15자 안팎, 결과를 다 말하지 말고 궁금하게 남길 것, 내 경험 안의 단어를 쓸 것.\n3. 후보마다 어떤 사람이 멈춰 설지 한 줄로 적어 줘.\n4. 그중 3개는 “[내 캐릭터의 말버릇 — 예: ~찌]”로 끝나는 버전으로 만들어 줘.\n5. 표지에 함께 넣을 한 줄 부제도 제목마다 하나씩 붙여 줘.','최종 제목과 부제 한 줄을 정했다.'],
+['10컷 설계표','50분','ChatGPT','','',''],
+['캐릭터 바이블','60분','ChatGPT 이미지','','',''],
+['2×5 콘티','40분','설계표, 기준 이미지','','',''],
+['1~3컷 만들기','60분','기준 이미지, 콘티','','',''],
+['4~8컷 만들기','70분','승인한 컷','','',''],
+['9~10컷 + 글씨','70분','미리캔버스','','',''],
+['올리기 + 나만의 GPT','50분','ChatGPT 유료','','','']
 ];
 const FREE=3;
-const PAY_URL='https://open.kakao.com/o/ghfNIUch'; // ← 오픈 알림 받기(해봤수다 오픈채팅). 뉴스레터로 바꾸려면: https://page.stibee.com/subscriptions/518741
-const KEY='umsera-dojang-4w-free';
+const PAY_URL='/challenge.html'; // ← 도장 4부터는 유료 챌린지 페이지로
+const KEY='umsera-dojang-toon-free';
 let done=new Set();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');done=new Set(s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
 const board=document.getElementById('board');
 const crack='<svg class="crack" viewBox="0 0 100 20" aria-hidden="true"><path d="M0 10 L12 3 L24 15 L36 4 L48 16 L60 4 L72 15 L84 5 L100 11"/></svg>';
 board.innerHTML=WEEKS.map((w,wi)=>`<section class="week" id="w${wi}"><div class="wk"><h2>${w[0]}<br>${w[1]}</h2><p>${w[2]}</p><span class="badge">${w[0]} 완주!</span></div><div class="eggs">${
- D.slice(wi*7,wi*7+7).map((d,i)=>{const n=wi*7+i+1;return `<button class="egg${n%7===0?' big':''}${n>FREE?' locked':''}" data-n="${n}" aria-label="${n}일차 ${d[0]}"><span class="shell">${n}${crack}<img class="peek" src="haechi_head.png" alt=""></span><span class="lbl">${d[0]}</span></button>`}).join('')
+ D.slice(wi*5,wi*5+5).map((d,i)=>{const n=wi*5+i+1;return `<button class="egg${n%5===0?' big':''}${n>FREE?' locked':''}" data-n="${n}" aria-label="도장 ${n} ${d[0]}"><span class="shell">${n}${crack}<img class="peek" src="haechi_head.png" alt=""></span><span class="lbl">${d[0]}</span></button>`}).join('')
 }</div></section>`).join('');
 const render=()=>{
  document.querySelectorAll('.egg').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('cracked',done.has(n));b.setAttribute('aria-pressed',done.has(n))});
- WEEKS.forEach((w,wi)=>{let all=true;for(let k=1;k<=7;k++)if(!done.has(wi*7+k))all=false;document.getElementById('w'+wi).classList.toggle('done',all)});
- document.getElementById('count').textContent=done.size+' / 28 깼어요';
- document.getElementById('barFill').style.width=(done.size/28*100)+'%';
- document.getElementById('finish').classList.toggle('on',done.size===28);
+ WEEKS.forEach((w,wi)=>{let all=true;for(let k=1;k<=5;k++)if(!done.has(wi*5+k))all=false;document.getElementById('w'+wi).classList.toggle('done',all)});
+ document.getElementById('count').textContent=done.size+' / 10 깼어요';
+ document.getElementById('barFill').style.width=(done.size/10*100)+'%';
+ document.getElementById('finish').classList.toggle('on',done.size===10);
 };
 const panel=document.getElementById('panel'),scrim=document.getElementById('scrim');
 let cur=1,lastBtn=null;
-const open=n=>{cur=n;const d=D[n-1],w=WEEKS[Math.floor((n-1)/7)];const lk=n>FREE;document.getElementById('freeBox').hidden=lk;document.getElementById('lockBox').hidden=!lk;document.getElementById('payBtn').href=PAY_URL;
- document.getElementById('pDay').textContent=`${w[0]} · ${n}일차`;
+const open=n=>{cur=n;const d=D[n-1],w=WEEKS[Math.floor((n-1)/5)];const lk=n>FREE;document.getElementById('freeBox').hidden=lk;document.getElementById('lockBox').hidden=!lk;document.getElementById('payBtn').href=PAY_URL;
+ document.getElementById('pDay').textContent=`${w[0]} · 도장 ${n}`;
  document.getElementById('pTitle').textContent=d[0];
  document.getElementById('pMeta').innerHTML=`<span>${d[1]}</span><span>${d[2]}</span>`;
  document.getElementById('pMission').textContent=d[3];
