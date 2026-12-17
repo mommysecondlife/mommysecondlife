@@ -137,7 +137,7 @@
   <section class="page-head">
     <span class="eyebrow" id="cohortTag">AI 도장깨기 챌린지</span>
     <h1>하루 15분, 4주 뒤엔<br>내 콘텐츠가 돌아가요</h1>
-    <p>막막했던 워킹맘이 AI로 내 이야기를 브랜드로 만드는 28일. 놓친 날은 토요일에 따라잡아요.</p>
+    <p>막막했던 워킹맘이 AI로 내 이야기를 브랜드로 만드는 20일. 평일에 하루 하나, 놓친 날은 토요일에 따라잡아요.</p>
   </section>
   <div class="content" id="app"><div class="empty">불러오는 중…</div></div>
 </main>
@@ -172,25 +172,26 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setT
 const won=n=>n==null?'':Number(n).toLocaleString('ko-KR')+'원';
 const DOW=['일','월','화','수','목','금','토'];
 
-/* 28일 미션 (워크북 도장 번호와 같아요) */
+/* 20개 미션 · 평일 5개 × 4주 (워크북 v8 도장 번호와 같아요) */
 const WEEKS=[['1주차','나 + 스레드'],['2주차','블로그 + 인스타'],['3주차','유튜브 + AI 사무실'],['4주차','몰아 쓰기 + 상품']];
-/* 제목·시간·준비물은 워크북 v7 도장 쪽 그대로 */
-const D=[['나의 정체성 한 줄 만들기','20분','평소 쓰던 AI의 대화 기록'],['내 이야기 창고 만들기 (장면 10개)','30분','도장 1의 한 줄, 사진첩'],['내 말투로 글 써 주는 AI 비서 만들기','30분','내가 쓴 글 3개'],['매번 설명 안 하게 비서 저장해 두기','20분','Claude 또는 ChatGPT 프로젝트'],
-['스레드에 내 장면으로 첫 글 올리기','30분','비서, 이야기 창고'],['올리기 전에 AI한테 검사받기','10분','방금 쓴 글'],['반응 보고 말투 설명서 고치기','20분','일주일 동안 올린 글과 반응'],
-['잘되는 계정에서 구조만 빌려 오기','30분','참고 계정 게시물 3~5개'],['키워드부터 블로그 글 한 편','1시간','네이버 크리에이터 어드바이저'],['어사이드 초안을 내 말로 고치기','40분','어사이드, 도장 9의 키워드'],['카드뉴스 글, 장별로 받기','30분','Claude 또는 ChatGPT'],
-['카드뉴스 디자인까지 해서 올리기','50분','핀터레스트, 미리캔버스'],['대표 캐릭터 시트 만들기','40분','ChatGPT 이미지'],['내 장면으로 인스타툰 10컷','1~2시간','ChatGPT 이미지, 미리캔버스'],
-['반응 있던 장면으로 아이디어와 제목','30분','1·2주차 글과 반응'],['구성안 4칸','워크북 참고','도장 15의 제목'],['대본 쓰고 목소리 입히기','1시간','AI 음성 도구'],['편집 맡기기','50분','Claude Code'],
-['내 일을 팀으로 나누기','20분','지금 하는 일 목록'],['직원 규칙과 사무실 화면','워크북 참고','Claude Code, claude.ai'],['지시하고 확인하기','30분','도장 20의 사무실'],
-['일주일 치 몰아 쓰고 예약 걸기','2시간','말투 비서, 예약 기능'],['매일 아침 AI 공부가 카톡으로 오게 하기','세팅 30분','Claude 예약 작업, 카카오톡'],['팔 것 고르기','30분','3주 동안 만든 것과 반응'],['목차 짜기','30분','도장 24의 한 줄'],
-['워크시트 한 쪽 만들기','30분','도장 25의 목차'],['PDF로 묶기','1시간','목차, 장별 글'],['내 사람들에게 먼저 보여 주기','30분','PDF, 내 커뮤니티']];
+/* 제목·시간·준비물은 워크북 v8 도장 쪽 그대로 */
+const D=[['나의 정체성 한 줄 만들기','20분','평소 쓰던 AI의 대화 기록'],['내 이야기 창고 만들기 (장면 10개)','30분','도장 1의 한 줄, 사진첩'],['내 말투 AI 비서 만들고 저장해 두기','50분','내가 쓴 글 3개, Claude·ChatGPT 프로젝트'],['스레드 첫 글 쓰고 검사받아 올리기','40분','비서, 이야기 창고'],['반응 보고 말투 설명서 고치기','20분','일주일 동안 올린 글과 반응'],
+['잘되는 계정에서 구조만 빌려 오기','30분','참고 계정 게시물 3~5개'],['키워드부터 블로그 글 한 편 (어사이드 초안)','1시간 40분','네이버 크리에이터 어드바이저, 어사이드'],['카드뉴스 글 받고 디자인해서 올리기','1시간 20분','핀터레스트, 미리캔버스'],['대표 캐릭터 시트 만들기','40분','ChatGPT 이미지'],['내 장면으로 인스타툰 10컷','1~2시간','ChatGPT 이미지, 미리캔버스'],
+['반응 있던 장면으로 제목과 구성안 4칸','1시간','1·2주차 글과 반응'],['대본 쓰고 목소리 입히기','1시간','AI 음성 도구'],['편집 맡기기','50분','Claude Code'],['팀 나누고 직원 규칙·사무실 화면 만들기','1시간 20분','지금 하는 일 목록, Claude Code'],['지시하고 확인하기','30분','도장 14의 사무실'],
+['일주일 치 몰아 쓰기 + 매일 아침 AI 브리핑','2시간 30분','말투 비서, 예약 기능, 카카오톡'],['팔 것 고르기','30분','3주 동안 만든 것과 반응'],['목차 짜고 워크시트 한 쪽 만들기','1시간','도장 17의 한 줄'],['PDF로 묶기','1시간','목차, 장별 글'],['내 사람들에게 먼저 보여 주기','30분','PDF, 내 커뮤니티']];
+const PER=5; /* 한 주 미션 수 (월~금) */
 
 let ME=null, IS_ADMIN=false, CO=null, LIVE=null, REG=null, BANK=null, PROOFS={}, BOARD=[], SEL=null, FILE=null;
 
 function kstToday(){const n=new Date(Date.now()+9*36e5);return n.toISOString().slice(0,10);}
 function addDays(ymd,k){const d=new Date(ymd+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10);}
 function md(ymd){const d=new Date(ymd+'T00:00:00Z');return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${DOW[d.getUTCDay()]})`;}
-function dayIndexToday(){ if(!CO) return 0; const a=new Date(CO.starts_on+'T00:00:00Z'), b=new Date(kstToday()+'T00:00:00Z'); return Math.floor((b-a)/864e5)+1; }
-function dayOpen(n){ const t=dayIndexToday(); return n<=t && t<=CO.days+3; }
+/* n번째 미션이 열리는 날: 시작일(월)부터 평일만 센다 */
+function dateOf(n){ return addDays(CO.starts_on, Math.floor((n-1)/PER)*7+(n-1)%PER); }
+function endDate(){ return dateOf(CO.days); }
+/* 오늘까지 열린 미션 수 (시작 전이면 0) */
+function dayIndexToday(){ if(!CO) return 0; const t=kstToday(); let k=0; for(let n=1;n<=CO.days;n++){ if(dateOf(n)<=t) k=n; } return k; }
+function dayOpen(n){ const t=kstToday(); return dateOf(n)<=t && t<=addDays(endDate(),3); }
 const approved=()=>Object.values(PROOFS).filter(p=>p.status==='approved').length;
 
 async function run(){
@@ -224,7 +225,7 @@ function render(){
   if(member){
     h+=boardCard(t);
     const n=Math.min(Math.max(t,1),CO.days);
-    h+= t<1 ? `<div class="card n-blue" style="text-align:center"><b>${md(CO.starts_on)} 아침 6시에 1일차가 열려요</b><div class="muted">그 전에 워크북 앞부분(도장판·시작 전에)을 한 번 훑어 두세요.</div></div>`
+    h+= t<1 ? `<div class="card n-blue" style="text-align:center"><b>${md(CO.starts_on)} 아침 6시에 도장 1이 열려요</b><div class="muted">그 전에 워크북 앞부분(도장판·시작 전에)을 한 번 훑어 두세요.</div></div>`
              : missionCard(SEL||nextOpenDay(n));
   }else{
     h+=joinCard();
@@ -236,7 +237,7 @@ function render(){
 function nextOpenDay(n){ for(let k=1;k<=n;k++){ const p=PROOFS[k]; if(!p||p.status==='needs_fix') return k; } return n; }
 
 function joinCard(){
-  const end=addDays(CO.starts_on,CO.days-1);
+  const end=endDate();
   let cta;
   if(!ME) cta=`<button class="btn btn-kakao" id="loginBtn">카카오 로그인하고 신청하기</button>`;
   else if(!REG) cta=`<button class="btn btn-pink" id="joinBtn">${E(CO.name)} 신청하기${LIVE&&LIVE.price!=null?` · ${won(LIVE.price)}`:''}</button>`;
@@ -244,8 +245,8 @@ function joinCard(){
   return `<div class="card">
     <h2>${E(CO.name)} · 같이 한 기수 해봐요</h2>
     <div class="info">
-      <div class="row"><span class="k">기간</span><span class="v">${md(CO.starts_on)} ~ ${md(end)} · ${CO.days}일</span></div>
-      <div class="row"><span class="k">하루</span><span class="v">미션 1개 · 15~30분</span></div>
+      <div class="row"><span class="k">기간</span><span class="v">${md(CO.starts_on)} ~ ${md(end)} · 평일 ${CO.days}일</span></div>
+      <div class="row"><span class="k">하루</span><span class="v">평일(월~금) 미션 1개 · 주말은 쉬어요</span></div>
       <div class="row"><span class="k">참가비</span><span class="v">${LIVE&&LIVE.price!=null?won(LIVE.price):'안내 예정'} <span class="muted">(워크북 PDF 포함)</span></span></div>
       <div class="row"><span class="k">인증</span><span class="v">결과 캡처 1장 + 한 줄 → 엄세라가 확인하고 도장</span></div>
       <div class="row"><span class="k">졸업</span><span class="v">주마다 도장 ${CO.weekly_min}개 이상</span></div>
@@ -257,14 +258,14 @@ function joinCard(){
 
 function boardCard(t){
   const a=approved(), pct=Math.round(a/CO.days*100);
-  const wk=Math.min(Math.max(Math.ceil(t/7),1),4);
+  const wk=Math.min(Math.max(Math.ceil(t/PER),1),WEEKS.length);
   let h=`<div class="card"><div class="rate"><span class="big">${pct}%</span><span class="muted">달성률 · 도장 ${a}/${CO.days}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
-  for(let w=0;w<Math.ceil(CO.days/7);w++){
+  for(let w=0;w<Math.ceil(CO.days/PER);w++){
     let got=0,cells='';
-    for(let i=1;i<=7;i++){const n=w*7+i;if(n>CO.days)break;const p=PROOFS[n];if(p&&p.status==='approved')got++;
+    for(let i=1;i<=PER;i++){const n=w*PER+i;if(n>CO.days)break;const p=PROOFS[n];if(p&&p.status==='approved')got++;
       const open=dayOpen(n),cls=p?(p.status==='approved'?'ok':p.status==='needs_fix'?'fix':'pend'):(open?'open':'lock');
       const lab=p?(p.status==='approved'?'도장 완료':p.status==='needs_fix'?'보완 요청':'확인 중'):(open?'인증 가능':'아직 안 열림');
-      cells+=`<button class="st ${cls}${n===t?' today':''}" data-day="${n}" aria-label="${n}일차 ${E(D[n-1][0])} · ${lab}" ${!open&&!p?'disabled':''}>${p&&p.status==='approved'?'':p&&p.status==='needs_fix'?'!':n}</button>`;}
+      cells+=`<button class="st ${cls}${n===t?' today':''}" data-day="${n}" aria-label="도장 ${n} ${E(D[n-1][0])} · ${lab}" ${!open&&!p?'disabled':''}>${p&&p.status==='approved'?'':p&&p.status==='needs_fix'?'!':n}</button>`;}
     h+=`<div class="week"><h3><span>${WEEKS[w][0]} · ${WEEKS[w][1]}</span><b>${got}/${CO.weekly_min}${got>=CO.weekly_min?' ✓':''}</b></h3><div class="stamps">${cells}</div></div>`;
   }
   h+=`<div class="legend"><span><i style="background:var(--pink)"></i>도장</span><span><i style="background:var(--warn-l);border:1px solid #f2c94c"></i>확인 중</span><span><i style="border:1.5px solid #f2994a"></i>보완 요청</span><span><i style="border:1.5px dashed var(--pink)"></i>인증 가능</span></div>
@@ -280,14 +281,14 @@ function missionCard(n){
   else if(p&&p.status==='needs_fix') st=`<div class="fixnote"><b>✏️ 보완 요청</b><br>${E(p.admin_note||'사진을 다시 올려 주세요.')}</div>`;
   const canPost=open&&(!p||p.status!=='approved');
   return `<div class="card mission" id="mission">
-    <div class="day">${WEEKS[Math.floor((n-1)/7)][0]} · ${n}일차 · ${md(addDays(CO.starts_on,n-1))}</div>
+    <div class="day">${WEEKS[Math.floor((n-1)/PER)][0]} · 도장 ${n} · ${md(dateOf(n))}</div>
     <h3>${E(d[0])}</h3>
     <div class="chips"><span>⏱ ${E(d[1])}</span><span>🧰 ${E(d[2])}</span><span>📘 워크북 도장 ${n}</span></div>
     <p class="muted" style="margin:0">워크북에서 '도장 ${n}' 쪽을 펴고, 프롬프트를 복사해 그대로 따라 해요. 나온 결과를 캡처해서 올리면 끝!</p>
     ${st}
     ${p&&p.note?`<p style="margin:10px 0 0"><b>내가 남긴 한 줄</b><br>${E(p.note)}</p>`:''}
     <div id="myImg"></div>
-    ${canPost?`<button class="btn btn-pink" id="proofBtn" data-day="${n}" style="margin-top:14px">${p?'인증 다시 올리기':'📸 인증 올리기'}</button>`:(!open?`<p class="muted">이 날 미션은 ${md(addDays(CO.starts_on,n-1))} 아침에 열려요.</p>`:'')}
+    ${canPost?`<button class="btn btn-pink" id="proofBtn" data-day="${n}" style="margin-top:14px">${p?'인증 다시 올리기':'📸 인증 올리기'}</button>`:(!open?`<p class="muted">이 미션은 ${md(dateOf(n))} 아침에 열려요.</p>`:'')}
   </div>`;
 }
 
@@ -300,7 +301,7 @@ function rankCard(){
   const me=BOARD.findIndex(r=>r.is_me);
   return `<div class="card"><h2>🏃‍♀️ ${E(CO.name)} 달성률 순위</h2><ul class="rank">${rows}</ul>${me>=10?`<p class="muted" style="margin:8px 0 0">나는 ${me+1}위 · ${Math.round(BOARD[me].approved/CO.days*100)}%</p>`:''}<p class="muted" style="margin:10px 0 0">참여 ${BOARD.length}명 · 닉네임과 달성률만 보여요. 인증 사진은 엄세라만 봐요.</p></div>`;
 }
-function rhythmCard(){ return `<div class="card"><h2>한 주는 이렇게</h2><div class="rhythm"><div><b>월~금</b><span>하루 미션 1개<br>15~30분</span></div><div><b>토</b><span>밀린 날<br>따라잡기</span></div><div><b>일</b><span>한 주 돌아보기<br>+ 해봤수다 수다방</span></div></div><p class="muted" style="margin:12px 0 0">미션은 매일 아침 6시에 열리고, 열린 날 미션은 기수가 끝나고 3일 뒤까지 언제든 인증할 수 있어요. 아이 재우고 새벽에 해도 괜찮아요.</p></div>`; }
+function rhythmCard(){ return `<div class="card"><h2>한 주는 이렇게</h2><div class="rhythm"><div><b>월~금</b><span>하루 미션 1개<br>15~30분</span></div><div><b>토</b><span>밀린 날<br>따라잡기</span></div><div><b>일</b><span>한 주 돌아보기<br>+ 해봤수다 수다방</span></div></div><p class="muted" style="margin:12px 0 0">미션은 평일 아침에 하나씩 열리고, 열린 날 미션은 기수가 끝나고 3일 뒤까지 언제든 인증할 수 있어요. 아이 재우고 새벽에 해도 괜찮아요.</p></div>`; }
 function howCard(){ return `<div class="card"><h2>인증은 이렇게</h2><ol class="steps">
   <li><span class="n">1</span><div><b>워크북 도장 쪽 펴기</b><span>프롬프트를 복사해서 평소 쓰던 AI에 붙여 넣어요.</span></div></li>
   <li><span class="n">2</span><div><b>결과 캡처 1장 + 한 줄</b><span>"이렇게 나왔어요", "여기서 막혔어요" 뭐든 좋아요.</span></div></li>
