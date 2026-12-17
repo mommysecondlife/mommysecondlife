@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 도장깨기 챌린지 · 엄세라</title>
+<title>엄마의 AI 도장깨기 · 엄세라</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="eomsera_logo_round.png">
-<meta name="description" content="하루 15분, 4주. 워킹맘이 AI로 내 이야기를 브랜드로 만드는 도장깨기 챌린지.">
+<meta name="description" content="내 이야기가 콘텐츠가 되는 엄마의 AI 도장깨기. 평일 하루 하나, 4주 동안 도장 20개.">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{--bg:#FFF1F4;--ink:#3A1F2B;--pink:#E8335F;--pink-d:#C81E4A;--line:#FAD9E1;--mut:#8A6B74;--card:#fff;--blush:#FDE8EE;--shadow:0 8px 24px rgba(232,51,95,.10);
@@ -135,9 +135,9 @@
 
 <main>
   <section class="page-head">
-    <span class="eyebrow" id="cohortTag">AI 도장깨기 챌린지</span>
-    <h1>하루 15분, 4주 뒤엔<br>내 콘텐츠가 돌아가요</h1>
-    <p>막막했던 워킹맘이 AI로 내 이야기를 브랜드로 만드는 20일. 평일에 하루 하나, 놓친 날은 토요일에 따라잡아요.</p>
+    <span class="eyebrow" id="cohortTag">엄마의 AI 도장깨기</span>
+    <h1>내 이야기가 콘텐츠가 되는<br>엄마의 AI 도장깨기</h1>
+    <p>막막했던 워킹맘이 AI로 내 이야기를 스레드·블로그·인스타·유튜브 콘텐츠로 꺼내는 20일. 평일에 하루 하나, 놓친 날은 토요일에 따라잡아요.</p>
   </section>
   <div class="content" id="app"><div class="empty">불러오는 중…</div></div>
 </main>
@@ -200,7 +200,7 @@ async function run(){
   if(error){ $('#app').innerHTML='<div class="empty">챌린지 정보를 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</div>'; return; }
   CO=(cs||[]).find(c=>c.is_published) || (IS_ADMIN?(cs||[])[0]:null);
   if(!CO){ $('#app').innerHTML='<div class="card"><h2>다음 기수를 준비하고 있어요 🥚</h2><p class="muted">열리면 해봤수다 오픈채팅에서 가장 먼저 알려드릴게요.</p><a class="btn btn-ghost" href="https://open.kakao.com/o/ghfNIUch" target="_blank" rel="noopener" style="margin-top:12px">해봤수다 오픈채팅 들어가기</a></div>'; return; }
-  $('#cohortTag').textContent=`AI 도장깨기 ${CO.name}${CO.is_published?'':' · 비공개 미리보기'}`;
+  $('#cohortTag').textContent=`엄마의 AI 도장깨기 ${CO.name}${CO.is_published?'':' · 비공개 미리보기'}`;
   if(CO.live_id){ const { data:lv } = await sb.from('hbsd_lives_public').select('*').eq('id',CO.live_id).maybeSingle(); LIVE=lv||null; }
   if(ME && CO.live_id){
     const { data:r } = await sb.from('hbsd_registrations').select('*').eq('live_id',CO.live_id).eq('user_id',ME.id).maybeSingle(); REG=r||null;
@@ -301,7 +301,7 @@ function rankCard(){
   const me=BOARD.findIndex(r=>r.is_me);
   return `<div class="card"><h2>🏃‍♀️ ${E(CO.name)} 달성률 순위</h2><ul class="rank">${rows}</ul>${me>=10?`<p class="muted" style="margin:8px 0 0">나는 ${me+1}위 · ${Math.round(BOARD[me].approved/CO.days*100)}%</p>`:''}<p class="muted" style="margin:10px 0 0">참여 ${BOARD.length}명 · 닉네임과 달성률만 보여요. 인증 사진은 엄세라만 봐요.</p></div>`;
 }
-function rhythmCard(){ return `<div class="card"><h2>한 주는 이렇게</h2><div class="rhythm"><div><b>월~금</b><span>하루 미션 1개<br>15~30분</span></div><div><b>토</b><span>밀린 날<br>따라잡기</span></div><div><b>일</b><span>한 주 돌아보기<br>+ 해봤수다 수다방</span></div></div><p class="muted" style="margin:12px 0 0">미션은 평일 아침에 하나씩 열리고, 열린 날 미션은 기수가 끝나고 3일 뒤까지 언제든 인증할 수 있어요. 아이 재우고 새벽에 해도 괜찮아요.</p></div>`; }
+function rhythmCard(){ return `<div class="card"><h2>한 주는 이렇게</h2><div class="rhythm"><div><b>월~금</b><span>하루 미션 1개<br>20분~1시간</span></div><div><b>토</b><span>밀린 날<br>따라잡기</span></div><div><b>일</b><span>한 주 돌아보기<br>+ 해봤수다 수다방</span></div></div><p class="muted" style="margin:12px 0 0">미션은 평일 아침에 하나씩 열리고, 열린 날 미션은 기수가 끝나고 3일 뒤까지 언제든 인증할 수 있어요. 아이 재우고 새벽에 해도 괜찮아요.</p></div>`; }
 function howCard(){ return `<div class="card"><h2>인증은 이렇게</h2><ol class="steps">
   <li><span class="n">1</span><div><b>워크북 도장 쪽 펴기</b><span>프롬프트를 복사해서 평소 쓰던 AI에 붙여 넣어요.</span></div></li>
   <li><span class="n">2</span><div><b>결과 캡처 1장 + 한 줄</b><span>"이렇게 나왔어요", "여기서 막혔어요" 뭐든 좋아요.</span></div></li>

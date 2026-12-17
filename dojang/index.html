@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/dojang/">
-<title>AI 도장깨기 4주 · 무료 체험</title>
+<title>엄마의 AI 도장깨기 · 무료 체험</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/eomsera_logo_round.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <style>
 /* VOICE: 친구가 옆에서 "오늘 한 알만 깨자" 하고 응원하는 말투
    IDEA: 냉장고에 붙여두고 하나씩 칠하던 피아노 사과판 → 알판
-   PICTURE: 7일 × 4주 알 28개, 깨면 해찌가 고개를 내밂
+   PICTURE: 평일 5일 × 4주 알 20개, 깨면 해찌가 고개를 내밂
    COLOUR and TYPE: 핫핑크 + 해찌 노랑 + 흰 알, Jua 제목 / Gowun Dodum 본문
    LAYOUT: 위 짧은 제목과 진행 막대, 바로 아래 알판, 클릭하면 미션 카드 */
 :root{color-scheme:light dark;
@@ -39,7 +39,7 @@ header p{margin:6px 0 0;color:var(--soft);font-size:17px}
 .wk p{margin:2px 0 0;font-size:15px;color:var(--soft);line-height:1.35}
 .wk .badge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--yellow);color:#2B1A1F;font-family:'Jua';font-size:14px;visibility:hidden}
 .week.done .badge{visibility:visible}
-.eggs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
+.eggs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
 .egg{position:relative;appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font:inherit;min-height:44px}
 .shell{position:relative;width:100%;max-width:76px;aspect-ratio:66/82;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--shell);border:3px solid var(--pink);display:flex;align-items:center;justify-content:center;padding-top:14%;font-family:'Jua';font-size:clamp(18px,2.6vw,28px);color:#C2255C;box-shadow:0 5px 0 var(--line);transition:transform .2s;overflow:visible}
 .shell svg.crack{position:absolute;left:6%;top:30%;width:88%;height:22%;opacity:0;transition:opacity .2s}
@@ -96,17 +96,17 @@ pre{white-space:pre-wrap;background:var(--bg);border-radius:16px;padding:14px 16
 <div class="wrap">
 <header>
 <div>
-<h1>AI 도장깨기 4주</h1>
-<p>하루 한 알, 28일이면 해찌가 스위치를 켜요. 1~3일차는 무료로 바로 깨볼 수 있어요.</p>
-<div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 28</span></div>
+<h1>엄마의 AI 도장깨기</h1>
+<p>내 이야기가 콘텐츠가 되는 4주. 평일 하루 한 알, 도장 1~3은 무료로 바로 깨볼 수 있어요.</p>
+<div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 20</span></div>
 </div>
 <img class="hero-chick" src="haechi_fight.png" alt="주먹 쥐고 응원하는 해찌">
 </header>
 <main class="board" id="board" aria-label="4주 알판"></main>
-<div class="bonus"><b>졸업 보너스</b><span>동네 정보 검색 사이트</span><span>일정 정리 생활 서비스</span><span>안드로이드 앱 출시</span><span>iOS 앱 출시</span></div>
+<div class="bonus"><b>20알 깨면 남는 것</b><span>나를 아는 AI 비서</span><span>내 이야기 창고</span><span>스레드·블로그 글</span><span>카드뉴스·인스타툰</span><span>얼굴 없는 유튜브</span><span>AI 사무실</span><span>내 첫 디지털 상품</span></div>
 <section class="finish" id="finish" aria-live="polite">
 <img src="haechi_jump.png" alt="신나게 뛰는 해찌">
-<div><h3>28알 완주! 해찌가 스위치를 켰어요</h3><p>엄마의 세컨드 라이프 ON</p><span class="switch" aria-hidden="true"><i></i></span></div>
+<div><h3>20알 완주! 내 이야기가 콘텐츠가 됐어요</h3><p>엄마의 세컨드 라이프 ON</p><span class="switch" aria-hidden="true"><i></i></span></div>
 </section>
 <p class="note">진행 상황은 이 브라우저에만 저장돼요. 엄세라 · @mommysecondlife</p>
 </div>
@@ -120,67 +120,59 @@ pre{white-space:pre-wrap;background:var(--bg);border-radius:16px;padding:14px 16
 <h4>복붙 프롬프트</h4><pre id="pPrompt"></pre>
 <div class="row"><button class="btn sec" id="copyBtn">프롬프트 복사</button><button class="btn pri" id="doneBtn">깼어요!</button></div>
 <div class="stamp" id="pStamp"></div></div>
-<div class="lockbox" id="lockBox" hidden><p><b>4일차부터는 곧 열려요.</b></p><p>열리면 가장 먼저 알려드릴게요.</p><a class="btn pay" id="payBtn" href="#" target="_blank" rel="noopener">오픈 알림 받기</a></div>
+<div class="lockbox" id="lockBox" hidden><p><b>도장 4부터는 엄마의 AI 도장깨기 챌린지에서 열려요.</b></p><p>스레드·블로그·인스타·유튜브·AI 사무실·첫 디지털 상품까지, 워크북 PDF와 함께 4주 동안 같이 깨요.</p><a class="btn pay" id="payBtn" href="/challenge.html">챌린지 보러 가기</a></div>
 </aside>
 <script>
 {
 const WEEKS=[
- ['1주차','AI랑 친해지기','끝나면 → 내 말투 비서와 첫 카드뉴스'],
- ['2주차','꾸준히, 그리고 캐릭터','끝나면 → 예약 발행과 첫 인스타툰'],
- ['3주차','내 간판, 내 사람','끝나면 → 홈페이지와 나를 기다리는 사람들'],
- ['4주차','첫 상품과 자동화','끝나면 → 내 전자책과 내 웹사이트']];
+ ['1주차','나 + 스레드','끝나면 → 나를 아는 AI 비서와 첫 스레드 글'],
+ ['2주차','블로그 + 인스타','끝나면 → 블로그 한 편, 카드뉴스, 인스타툰'],
+ ['3주차','유튜브 + AI 사무실','끝나면 → 얼굴 없는 유튜브와 AI 직원 사무실'],
+ ['4주차','몰아 쓰기 + 상품','끝나면 → 굴러가는 루틴과 내 첫 디지털 상품']];
 const D=[
-['매일 AI 브리핑','30분','Claude Pro, 카카오톡 연결','매일 아침 AI 공부용 유튜브 영상 3개가 카톡으로 오게 세팅해요.','매일 아침 AI 공부용 유튜브 영상 3개를 골라서 카카오톡 ‘나와의 채팅’으로 보내줘.\n채널: [내가 볼 채널 이름들]\n기준: 내 수준 [처음/조금 써봄], 최근 7일 영상, 이미 보낸 영상은 빼기\n형식: 제목 / 링크 / 이걸 보면 할 수 있게 되는 것 한 줄 / 오늘 따라 해볼 것 1개','다음 날 아침 카톡으로 영상 3개가 왔다'],
-['내 말투 설명서','30분','내가 쓴 글 3개','내가 쓴 글 3개로 AI가 내 말투를 배우게 해요.','너는 내 ‘말투 설명서’를 만드는 편집자야.\n나는 [예: 애 둘 워킹맘], 글 쓰는 곳은 [스레드/인스타/블로그].\n내가 쓴 글: [글 1] [글 2] [글 3]\n1. 내 말투 특징 5개 + 절대 안 쓰는 표현 5개\n2. 판단 기준: 다 읽은 사람이 손에 무언가 들고 떠나는가\n3. 주제를 주면 서로 다른 각도의 후보 3개를 쓰는 규칙\n내 글에 있는 특징만 뽑고 지어내지 마.','말투 설명서를 메모장에 저장했다'],
-['비서 저장 + 첫 글','20분','Claude 프로젝트 (Pro)','설명서를 프로젝트에 넣어두고, 주제 한 줄로 첫 글을 받아요.','[말투 설명서 붙여넣기]\n이걸 프로젝트 지침에 넣을 수 있게 정리하고, 비서 이름 3개와 시작 문구 3개를 추천해줘.\n그다음 첫 주제: [예: 복직 첫 주에 깨달은 것]','비서를 열어 주제 하나로 후보 글 3개를 받았다'],
-['핀터레스트 레퍼런스','30분','핀터레스트','','',''],
-['카드뉴스 글 받기','30분','Claude 또는 ChatGPT','','',''],
-['검사받고 디자인','40분','Claude 디자인 또는 미리캔버스','','',''],
-['첫 카드뉴스 올리기','20분','인스타그램','','',''],
-['계정 구조 빌리기','30분','참고 계정 게시물 3개','','',''],
-['블로그 키워드','30분','네이버 크리에이터 어드바이저','','',''],
-['블로그 글 발행','1시간','검색되는 AI(퍼플렉시티 등)','','',''],
-['몰아 쓰고 예약','1시간','SNS 예약 기능','','',''],
-['대표 캐릭터 시트','40분','ChatGPT 이미지','','',''],
-['인스타툰 10컷 설계','40분','ChatGPT','','',''],
-['인스타툰 올리기','1~2시간','ChatGPT 이미지, 미리캔버스','','',''],
-['인스타툰 → AI 영상','40분','영상 생성 도구','','',''],
-['내 목소리 릴스','40분','녹음, 편집 앱','','',''],
-['로고와 브랜드 색','40분','핀터레스트, ChatGPT','','',''],
-['한 장 홈페이지','1시간','Claude','','',''],
-['오픈채팅·뉴스레터','30분','카카오 오픈채팅 또는 뉴스레터 도구','','',''],
-['첫 모임 모집글','40분','모임 정보','','',''],
-['1시간 특강 원고','1시간','줌','','',''],
-['사줄 사람 그려보기','40분','내 채널 반응, 자주 받는 질문','','',''],
-['전자책 목차 + 1장','1시간','Claude','','',''],
-['전자책 PDF','40분','Claude 또는 미리캔버스','','',''],
-['후기로 다음 바꾸기','30분','설문 응답이나 후기','','',''],
-['관심 뉴스 자동 정리','30분','Claude Pro 예약 작업','','',''],
-['자동 발행 연결','1시간','예약 발행 도구','','',''],
-['웹사이트 + 도메인','1~2시간','Claude, 도메인 구매','','','']
+['나의 정체성 한 줄','20분','평소 쓰던 AI의 대화 기록',"평소 쓰던 AI(ChatGPT, Claude 등)에 남아 있는 내 대화 기록으로 나를 한 줄로 정리해요. 이 한 줄이 뒤의 모든 도장의 출발점이에요. 공개하지 않을 것(아이 얼굴·이름·주소, 회사 자료)도 같이 정해 두세요.","평소 너에게 했던 내 질문과 프롬프트를 훑어보고 알려 줘.\n1. 내가 자주 묻고 반복해서 고민한 것 5가지\n2. 내가 좋아하거나 오래 붙잡고 있던 것 3가지\n3. 그중에서 내가 직접 해 봐서, 비슷한 사람에게 도움을 줄 수 있는 문제 3가지\n   (누가 / 어떤 상황에서 / 무엇이 막막한지)\n4. 정체성 한 줄 후보 3개:\n   \"나는 ___를 좋아하고, ___가 막막한 사람을 ___로 도와요\"\n기록에 없는 내용은 지어내지 말고, 모르면 나에게 질문해 줘.","내 한 줄을 세 버전 받아, 하나를 골라 메모장 맨 위에 적었다."],
+['내 이야기 창고','30분','도장 1의 한 줄, 휴대폰 사진첩',"큰 사건이 없어도 돼요. 웃겼던 것, 억울했던 것, 처음 해 본 것 하나면 충분해요. AI에게 인터뷰를 맡겨서 기억 속 장면을 '장면 카드'로 꺼내요. 사진첩을 옆에 두고 답하면 훨씬 구체적으로 나와요.","너는 내 이야기를 꺼내 주는 인터뷰어야. 나는 [도장 1의 한 줄].\n한 번에 질문 하나씩, 모두 10개를 물어봐 줘. 이런 쪽으로:\n최근에 웃겼던 일 / 억울했던 일 / 처음 해 본 일 / 실패했던 일 / 누가 나에게 물어본 것 /\n남들이 신기해한 내 습관 / 요즘 제일 시간을 많이 쓰는 일 / 예전의 나라면 안 했을 일\n내 답을 받을 때마다 '장면 카드'로 정리해 줘:\n언제 / 어디서 / 무슨 일 / 그때 내 마음 / 이 장면에서 남에게 줄 수 있는 것 한 줄\n내가 말하지 않은 일은 채우지 말고, 흐릿하면 한 번 더 물어봐 줘.","장면 카드 10개를 메모장 한 곳에 모았다."],
+['말투 비서 만들고 저장','50분','Claude 또는 ChatGPT, 내가 쓴 글 3개',"내 말투 설명서를 한 번 제대로 만들어 두면, 주제 한 줄이면 내 말투로 된 글 후보 3개가 나와요. 다 만든 설명서는 Claude나 ChatGPT ‘프로젝트’의 지침 칸에 붙여 저장해 두세요. 무료라면 새 채팅 맨 위에 붙여 넣으면 돼요.","너는 내 '말투 설명서'를 만드는 편집자야.\n이 설명서는 앞으로 AI가 내 대신 글을 쓸 때 매번 읽는 지침이 될 거야.\n[나에 대해]\n- 나는: [도장 1의 한 줄]\n- 글을 쓰는 곳: [스레드 / 인스타 / 블로그]\n- 얻고 싶은 것: [예: 나 같은 엄마들과 연결되기]\n[내가 쓴 글] SNS 글, 긴 카톡, 일기 무엇이든. 없으면 '요즘 내 하루'를 친구에게 말하듯 5줄.\n(글 1) [붙여넣기]\n(글 2) [붙여넣기]\n(글 3) [붙여넣기]\n[이렇게 정리해 줘]\n1. 나는 독자에게 '전문가'가 아니라 '먼저 해본 사람'\n2. 글의 목적 한 줄 + 판단 기준 3개 (1번은 \"다 읽은 사람이 손에 무언가 들고 떠나는가\")\n3. 내 말투 특징 5개 + 절대 쓰지 않는 표현 5개\n4. 글 유형 2~3개와 유형별 구조\n5. 주제를 받으면 서로 다른 각도의 후보 3개 (후보 / 첫 줄 요약 / 본문)\n6. 쓰고 나서 확인할 체크리스트 5개\n7. 글을 쓸 때마다 내 '장면 카드'를 하나 받아서, 그 장면을 글 가운데에 넣을 것\n내 글에 실제로 있는 특징만 뽑고 지어내지 마.\n다 만들면 통째로 복사할 수 있게 하나로 이어서 보여 줘.","말투 설명서를 저장했고, 장면 카드 하나로 글 후보 3개를 받아 봤다."],
+["스레드 첫 글 + 검사","40분","비서, 이야기 창고",'','',''],
+["반응 보고 고치기","20분","올린 글과 반응",'','',''],
+["구조 빌리기","30분","참고 계정 게시물",'','',''],
+["블로그 한 편","1시간 40분","네이버 크리에이터 어드바이저, 어사이드",'','',''],
+["카드뉴스 글 + 디자인","1시간 20분","핀터레스트, 미리캔버스",'','',''],
+["캐릭터 시트","40분","ChatGPT 이미지",'','',''],
+["인스타툰 10컷","1~2시간","ChatGPT 이미지, 미리캔버스",'','',''],
+["제목 + 구성안 4칸","1시간","1·2주차 글과 반응",'','',''],
+["대본과 목소리","1시간","AI 음성 도구",'','',''],
+["편집 맡기기","50분","Claude Code",'','',''],
+["팀 나누고 사무실 화면","1시간 20분","Claude Code",'','',''],
+["지시하고 확인","30분","도장 14의 사무실",'','',''],
+["몰아 쓰기 + 아침 브리핑","2시간 30분","말투 비서, 예약 기능",'','',''],
+["팔 것 고르기","30분","3주 동안 만든 것과 반응",'','',''],
+["목차 + 워크시트","1시간","도장 17의 한 줄",'','',''],
+["PDF로 묶기","1시간","목차, 장별 글",'','',''],
+["내 사람들에게 먼저","30분","PDF, 내 커뮤니티",'','','']
 ];
 const FREE=3;
-const PAY_URL='https://open.kakao.com/o/ghfNIUch'; // ← 오픈 알림 받기(해봤수다 오픈채팅). 뉴스레터로 바꾸려면: https://page.stibee.com/subscriptions/518741
-const KEY='umsera-dojang-4w-free';
+const PAY_URL='/challenge.html'; // ← 도장 4부터는 유료 챌린지 페이지로
+const KEY='umsera-dojang-v8-free';
 let done=new Set();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');done=new Set(s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
 const board=document.getElementById('board');
 const crack='<svg class="crack" viewBox="0 0 100 20" aria-hidden="true"><path d="M0 10 L12 3 L24 15 L36 4 L48 16 L60 4 L72 15 L84 5 L100 11"/></svg>';
 board.innerHTML=WEEKS.map((w,wi)=>`<section class="week" id="w${wi}"><div class="wk"><h2>${w[0]}<br>${w[1]}</h2><p>${w[2]}</p><span class="badge">${w[0]} 완주!</span></div><div class="eggs">${
- D.slice(wi*7,wi*7+7).map((d,i)=>{const n=wi*7+i+1;return `<button class="egg${n%7===0?' big':''}${n>FREE?' locked':''}" data-n="${n}" aria-label="${n}일차 ${d[0]}"><span class="shell">${n}${crack}<img class="peek" src="haechi_head.png" alt=""></span><span class="lbl">${d[0]}</span></button>`}).join('')
+ D.slice(wi*5,wi*5+5).map((d,i)=>{const n=wi*5+i+1;return `<button class="egg${n%5===0?' big':''}${n>FREE?' locked':''}" data-n="${n}" aria-label="도장 ${n} ${d[0]}"><span class="shell">${n}${crack}<img class="peek" src="haechi_head.png" alt=""></span><span class="lbl">${d[0]}</span></button>`}).join('')
 }</div></section>`).join('');
 const render=()=>{
  document.querySelectorAll('.egg').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('cracked',done.has(n));b.setAttribute('aria-pressed',done.has(n))});
- WEEKS.forEach((w,wi)=>{let all=true;for(let k=1;k<=7;k++)if(!done.has(wi*7+k))all=false;document.getElementById('w'+wi).classList.toggle('done',all)});
- document.getElementById('count').textContent=done.size+' / 28 깼어요';
- document.getElementById('barFill').style.width=(done.size/28*100)+'%';
- document.getElementById('finish').classList.toggle('on',done.size===28);
+ WEEKS.forEach((w,wi)=>{let all=true;for(let k=1;k<=5;k++)if(!done.has(wi*5+k))all=false;document.getElementById('w'+wi).classList.toggle('done',all)});
+ document.getElementById('count').textContent=done.size+' / 20 깼어요';
+ document.getElementById('barFill').style.width=(done.size/20*100)+'%';
+ document.getElementById('finish').classList.toggle('on',done.size===20);
 };
 const panel=document.getElementById('panel'),scrim=document.getElementById('scrim');
 let cur=1,lastBtn=null;
-const open=n=>{cur=n;const d=D[n-1],w=WEEKS[Math.floor((n-1)/7)];const lk=n>FREE;document.getElementById('freeBox').hidden=lk;document.getElementById('lockBox').hidden=!lk;document.getElementById('payBtn').href=PAY_URL;
- document.getElementById('pDay').textContent=`${w[0]} · ${n}일차`;
+const open=n=>{cur=n;const d=D[n-1],w=WEEKS[Math.floor((n-1)/5)];const lk=n>FREE;document.getElementById('freeBox').hidden=lk;document.getElementById('lockBox').hidden=!lk;document.getElementById('payBtn').href=PAY_URL;
+ document.getElementById('pDay').textContent=`${w[0]} · 도장 ${n}`;
  document.getElementById('pTitle').textContent=d[0];
  document.getElementById('pMeta').innerHTML=`<span>${d[1]}</span><span>${d[2]}</span>`;
  document.getElementById('pMission').textContent=d[3];

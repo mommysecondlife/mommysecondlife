@@ -356,7 +356,7 @@ async function renderLive(){
   const co=CH[0];
   if(co){ const d=new Date(co.starts_on+'T00:00:00'),dy=['일','월','화','수','목','금','토'];
     $('#challengeSlot').innerHTML=`<a class="live-card ch-card" href="challenge.html"><div class="ic">🥚</div>
-      <div class="txt"><b>AI 도장깨기 ${hbsdEsc(co.name)}</b><span>${d.getMonth()+1}/${d.getDate()}(${dy[d.getDay()]}) 시작 · 하루 15분, 4주${co.reward?' · '+hbsdEsc(co.reward):''}</span></div>
+      <div class="txt"><b>엄마의 AI 도장깨기 ${hbsdEsc(co.name)}</b><span>${d.getMonth()+1}/${d.getDate()}(${dy[d.getDay()]}) 시작 · 평일 하루 하나, 4주${co.reward?' · '+hbsdEsc(co.reward):''}</span></div>
       <span class="btn-live go">도장판 보기 →</span></a>`; }
   if(live){
     const meta=[hbsdWhen(live.live_at), live.duration_min?`${live.duration_min}분`:'', live.price!=null?`${Number(live.price).toLocaleString('ko-KR')}원`:''].filter(Boolean).join(' · ');
