@@ -133,7 +133,7 @@ async function loadDJ(){
     djProofs(c); djBoard(c); }
 }
 function djForm(c){
-  c=c||{name:`${DJ.cohorts.length+1}기`,days:20,weekly_min:4,reward:'달성률 1~3위 스타벅스 쿠폰',is_published:false};
+  c=c||{name:`${DJ.cohorts.length+1}기`,days:10,weekly_min:4,reward:'달성률 1~3위 스타벅스 쿠폰',is_published:false};
   $('#djForm').innerHTML=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
     <label class="fld">기수 이름</label><input class="inp" id="dj_name" value="${hbsdEsc(c.name||'')}">
     <label class="fld">신청·입금받을 모임</label><select class="inp" id="dj_live"><option value="">선택…</option>${DJ.lives.map(l=>`<option value="${l.id}" ${l.id===c.live_id?'selected':''}>${hbsdEsc(l.title)} · ${won(l.price)}</option>`).join('')}</select>
@@ -144,7 +144,7 @@ function djForm(c){
     <label class="chk"><input type="checkbox" id="dj_pub" ${c.is_published?'checked':''}> 페이지에 공개</label>
     <button class="btn btn-pink" id="dj_save" style="margin-top:12px">저장</button></div>`;
   $('#dj_save').onclick=async()=>{
-    const rec={name:$('#dj_name').value.trim(),live_id:$('#dj_live').value||null,starts_on:$('#dj_start').value,days:+$('#dj_days').value||20,
+    const rec={name:$('#dj_name').value.trim(),live_id:$('#dj_live').value||null,starts_on:$('#dj_start').value,days:+$('#dj_days').value||10,
       weekly_min:+$('#dj_wmin').value||4,reward:$('#dj_reward').value.trim()||null,is_published:$('#dj_pub').checked};
     if(!rec.name||!rec.starts_on){toast('이름과 시작일을 적어 주세요');return;}
     if(new Date(rec.starts_on+'T00:00:00Z').getUTCDay()!==1){toast('시작일은 월요일로 골라 주세요 (평일만 미션이 열려요)');return;}
